@@ -2,14 +2,21 @@
 
 Land use/land cover (LULC) mapping of urban surfaces. This page documents the methods used to generate the LULC Version 3 maps for the Smart Surfaces Coalition (SSC) 10 U.S. cities. LULC data is generated in the local State Plane coordinate system with a 1-meter spatial resolution to cover the bounds of the U.S. Decennial Census 2020 urbanized areas unioned with the core city boundaries provided by the SSC.
 
-[Google Earth Engine App](https://wri-datalab.earthengine.app/view/ssc-lulc-statistics) to explore the data.
+[Google Earth Engine (GEE) App](https://wri-datalab.earthengine.app/view/ssc-lulc-statistics) to explore the data.
 
 # Datasets
-* Open Street Maps
+* [Open Street Maps](https://www.openstreetmap.org/#map=4/38.01/-95.84)
+  - Accessed through [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API)
 * [ESA Worldcover](https://esa-worldcover.org/en)
-* [WRI Urban Land Use](https://www.sciencedirect.com/science/article/pii/S0198971522001612?via%3Dihub)
-* [Global Human Settlement Layer Average Net Building Height](https://ghsl.jrc.ec.europa.eu/ghs_buH2023.php)
+  - Accessed through GEE: 'ESA/WorldCover/v200'
 * [ParkServe](https://www.tpl.org/park-data-downloads)
+  - Accessed through GEE: 'projects/wri-datalab/USA_ParkServe_Parks'
+* [WRI Urban Land Use](https://www.sciencedirect.com/science/article/pii/S0198971522001612?via%3Dihub)
+  - Accessed through GEE: 'projects/wri-datalab/cities/urban_land_use/V1'
+* [Global Human Settlement Layer Average Net Building Height](https://ghsl.jrc.ec.europa.eu/ghs_buH2023.php)
+  - Accessed through GEE: 'projects/wri-datalab/GHSL/GHS-BUILT-H-ANBH_R2023A'
+* [Google-Microsoft Open Buildings Dataset](https://gee-community-catalog.org/projects/global_buildings/)
+  - Accessed through GEE: 'projects/sat-io/open-datasets/VIDA_COMBINED/USA'
 
 # Methods
 
@@ -18,13 +25,15 @@ Land use/land cover (LULC) mapping of urban surfaces. This page documents the me
 
 ## Roads data
 - For each gridcell, download roads from open street maps using the following values key pairs and save the line geometries.
+
 | OSM Key | OSM Value |
+| -- | -- |
 | "highway" | "residential", "service", "unclassified", "tertiary", "secondary", "primary", "turning_circle", "living_street", "trunk", "motorway", "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link", "motorway_junction", "turning_loop", "road", "mini_roundabout", "passing_place", "busway" | 
 
 
 - Summarize the average number of lanes per road type (highway value) for the entire ciy and take the ceiling.
 
-**The remaining steps are repeated for each grid cell buffered by 100 meters to ensure overlap between tiles and mitigate any edge effects.**. 
+**The remaining steps are repeated for each grid cell buffered by 100 meters to ensure overlap between tiles and mitigate any edge effects.** 
 
 ## ESA Worldcover
 Load the ESA Worldcover data as an earth engine object and filter to the area of interest (AOI). Mosaic the image collection into a single image and reclassify. Download at a 1-m resolution to match the desired output resolution in the local state plane epsg.
