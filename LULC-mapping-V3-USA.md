@@ -65,7 +65,7 @@ Load the ESA Worldcover data as an earth engine object and filter to the area of
 | "waterway" | |
 
 ## Roads
-- Load the downloaded roads file and assign roads with missing lane information the average number of lanes by road type. Buffer the roads by half the value of the number of lanes multiplied by 10 ft (3.048 m) with flat caps and mitred joins. Rasterize to match the ESA raster with a LULC value of 30.
+- Load the downloaded roads file and assign roads with missing lane information the average number of lanes by road type. Buffer the roads by half the value of the number of lanes multiplied by 10 ft (3.048 m) [[National Association of City Transportation Officials](https://nacto.org/)](https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/#:~:text=wider%20lane%20widths.-,Lane%20widths%20of%2010%20feet%20are%20appropriate%20in%20urban%20areas,be%20used%20in%20each%20direction) with flat caps and mitred joins. Rasterize to match the ESA raster with a LULC value of 30.
 
 ## Buildings
 - Load the WRI Urban Land Use (ULU) data as an earth engine object, select the 'lulc' band, and reduce from image collection to image using the first non-null. Reclass the raster values. Download in the image projection for the AOI.
