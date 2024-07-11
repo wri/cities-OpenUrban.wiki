@@ -1,6 +1,6 @@
 # Land-use/land-cover version 3
 
-Land use/land cover (LULC) mapping of urban surfaces. This page documents the methods (LULC-V3.R) used to generate the LULC Version 3 maps for the Smart Surfaces Coalition (SSC) 10 U.S. cities. LULC data is generated in the local State Plane coordinate system with a 1-meter spatial resolution to cover the bounds of the U.S. Decennial Census 2020 urbanized areas unioned with the core city boundaries provided by the SSC.
+Land use/land cover (LULC) mapping of urban surfaces. This page documents the methods ([R script](https://github.com/wri/cities-OpenUrban/blob/main/LULC_grid_V3.R)) used to generate the LULC Version 3 maps for the Smart Surfaces Coalition (SSC) 10 U.S. cities. LULC data is generated in the local State Plane coordinate system with a 1-meter spatial resolution to cover the bounds of the U.S. Decennial Census 2020 urbanized areas unioned with the core city boundaries provided by the SSC.
 
 [Google Earth Engine (GEE) App](https://wri-datalab.earthengine.app/view/ssc-lulc-statistics) to explore the data.
 
