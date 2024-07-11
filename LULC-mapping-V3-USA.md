@@ -96,6 +96,7 @@ Load the ESA Worldcover data as an earth engine object and filter to the area of
 - Assign the buildings to LULC classes based on slope and ULU. Note that currently the model never classifies buildings as residential low slope.
 
 | LULC Class | Value |
+| -- | -- |
 | Residential high slope | 41 |
 | Non-residential high slope | 42 |
 | Unclassified high slope | 43| 
