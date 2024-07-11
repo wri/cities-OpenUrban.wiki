@@ -119,6 +119,22 @@ Load the ESA Worldcover data as an earth engine object and filter to the area of
 ## Combine rasters
 - Combine the rasters taking the maximum value of each pixel. Write the raster to a [Google Engine Asset](https://code.earthengine.google.com/?asset=projects/wri-datalab/cities/SSC/LULC_V3) 
 
+| LULC Class | Value |
+| -- | -- |
+| Green space (other) | 1 |
+| Built up (other) | 2 |
+| Barren | 3 |
+| Public open space | 10 |
+| Water | 20 |
+| Roads | 30 |
+| Residential high slope | 41 |
+| Non-residential high slope | 42 |
+| Unclassified high slope | 43| 
+| Residential low slope | 44 |
+| Non-residential low slope | 45 |
+| Unclassified low slope | 46|
+| Parking | 50 |
+
 
 
 
